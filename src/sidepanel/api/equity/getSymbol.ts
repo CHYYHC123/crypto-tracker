@@ -1,10 +1,12 @@
-const GET_SYMBOL_URL =
-  'https://www.binance.com/bapi/equity/v1/public/equity/symbol/get-symbol';
+const GET_SYMBOL_URL = 'https://www.binance.com/bapi/equity/v1/public/equity/symbol/get-symbol';
+
+export type EquityInstrumentType = 'STOCK' | 'ETF' | 'RIGHT';
 
 export interface EquitySymbolInfo {
   symbol: string;
   name: string;
   assetCode: string;
+  type: EquityInstrumentType;
   price: number;
   prevClose: number;
   changePercent: number;
@@ -21,6 +23,7 @@ interface GetSymbolResponse {
     pc?: string;
     mp?: string;
     lrc?: string;
+    t?: EquityInstrumentType;
   } | null;
 }
 
@@ -30,10 +33,7 @@ function toAssetCode(symbol: string): string {
 }
 
 /** 单标的详情：全名 + 现价/昨收快照 */
-export async function fetchEquitySymbol(
-  symbol: string,
-  signal?: AbortSignal
-): Promise<EquitySymbolInfo | null> {
+export async function fetchEquitySymbol(symbol: string, signal?: AbortSignal): Promise<EquitySymbolInfo | null> {
   try {
     const assetCode = toAssetCode(symbol);
     const url = `${GET_SYMBOL_URL}?assetCode=${encodeURIComponent(assetCode)}`;
@@ -47,15 +47,15 @@ export async function fetchEquitySymbol(
     const prevClose = Number(d.pc);
     if (!Number.isFinite(price) || price <= 0) return null;
 
-    const changePercent =
-      Number.isFinite(prevClose) && prevClose > 0
-        ? Number((((price - prevClose) / prevClose) * 100).toFixed(2))
-        : 0;
+    const changePercent = Number.isFinite(prevClose) && prevClose > 0 ? Number((((price - prevClose) / prevClose) * 100).toFixed(2)) : 0;
+
+    const type = d.t === 'ETF' || d.t === 'RIGHT' ? d.t : 'STOCK';
 
     return {
       symbol: String(d.s ?? symbol).toUpperCase(),
       name: String(d.n ?? ''),
       assetCode: String(d.ac ?? assetCode),
+      type,
       price,
       prevClose: Number.isFinite(prevClose) ? prevClose : 0,
       changePercent,
