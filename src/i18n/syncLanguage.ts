@@ -3,14 +3,10 @@
  * 语言源：chrome.storage.local.language（与主题同步方式一致）。
  */
 import i18n from '@/i18n';
-import { getLanguage, type AppLanguage } from '@/utils/local';
-
-function normalizeLng(lng: string | undefined): string {
-  return (lng ?? '').split('-')[0] || '';
-}
+import { getLanguage, isAppLanguage, normalizeLanguage, type AppLanguage } from '@/utils/local';
 
 function applyLanguage(lang: AppLanguage): void {
-  if (normalizeLng(i18n.language) === lang) return;
+  if (normalizeLanguage(i18n.language) === lang) return;
   void i18n.changeLanguage(lang);
 }
 
@@ -23,7 +19,7 @@ export function initLanguageSync(): () => void {
   const onStorage = (changes: Record<string, chrome.storage.StorageChange>, areaName: string) => {
     if (areaName !== 'local' || !changes.language) return;
     const next = changes.language.newValue;
-    if (next !== 'en' && next !== 'zh') return;
+    if (!isAppLanguage(next)) return;
     applyLanguage(next);
   };
 

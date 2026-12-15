@@ -8,7 +8,7 @@ import CustomCard from '@/popup/components/CustomCard';
 
 import { useTranslation } from 'react-i18next';
 import i18n from '@/i18n';
-import { setLanguage, type AppLanguage } from '@/utils/local';
+import { normalizeLanguage, setLanguage, type AppLanguage } from '@/utils/local';
 
 type LangOption = {
   code: AppLanguage;
@@ -18,13 +18,16 @@ type LangOption = {
 
 const LANG_OPTIONS: LangOption[] = [
   { code: 'en', nativeLabel: 'English', flag: '🇺🇸' },
-  { code: 'zh', nativeLabel: '简体中文', flag: '🇨🇳' }
+  { code: 'zh', nativeLabel: '简体中文', flag: '🇨🇳' },
+  { code: 'zh-TW', nativeLabel: '繁體中文', flag: '🇹🇼' },
+  { code: 'ja', nativeLabel: '日本語', flag: '🇯🇵' },
+  { code: 'ko', nativeLabel: '한국어', flag: '🇰🇷' }
 ];
 
 const Language = () => {
   const { t } = useTranslation('translation', { keyPrefix: 'language' });
   const navigate = useNavigate();
-  const currentLang = (i18n.language ?? 'en').split('-')[0];
+  const currentLang = normalizeLanguage(i18n.language);
 
   const handleSelect = async (code: AppLanguage) => {
     if (code === currentLang) return;

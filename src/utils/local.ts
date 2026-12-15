@@ -15,9 +15,9 @@ import { DEFAULT_THEME, type ThemeId } from '@/utils/theme';
 
 // ─── Schema：所有 key 与其值类型的唯一映射
 
-export type AppLanguage = 'en' | 'zh';
+export type AppLanguage = 'en' | 'zh' | 'zh-TW' | 'ja' | 'ko';
 
-export const APP_LANGUAGES: AppLanguage[] = ['en', 'zh'];
+export const APP_LANGUAGES: AppLanguage[] = ['en', 'zh', 'zh-TW', 'ja', 'ko'];
 
 export const DEFAULT_LANGUAGE: AppLanguage = 'en';
 
@@ -93,8 +93,25 @@ export const setTheme = (v: ThemeId): Promise<void> => setLocal('theme', v);
 
 // ─── language
 
-function isAppLanguage(v: unknown): v is AppLanguage {
-  return v === 'en' || v === 'zh';
+export function isAppLanguage(v: unknown): v is AppLanguage {
+  return typeof v === 'string' && (APP_LANGUAGES as readonly string[]).includes(v);
+}
+
+/**
+ * 将任意浏览器/i18next 语言标识规范化为受支持的 AppLanguage。
+ * 区分简体中文 (zh) 与繁体中文 (zh-TW / zh-HK / zh-MO / zh-Hant)。
+ */
+export function normalizeLanguage(lng: string | undefined | null): AppLanguage {
+  if (!lng) return DEFAULT_LANGUAGE;
+  const lower = lng.toLowerCase().replace(/_/g, '-');
+  if (lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower.startsWith('zh-hant')) {
+    return 'zh-TW';
+  }
+  const base = lower.split('-')[0];
+  if (base === 'zh') return 'zh';
+  if (base === 'ja') return 'ja';
+  if (base === 'ko') return 'ko';
+  return 'en';
 }
 
 /**

@@ -74,7 +74,10 @@ export default {
     title: 'Language',
     options: {
       en: 'English',
-      zh: 'Simplified Chinese'
+      zh: 'Simplified Chinese',
+      'zh-TW': 'Traditional Chinese',
+      ja: 'Japanese',
+      ko: 'Korean'
     },
     switched: 'Language switched to {{language}}'
   },

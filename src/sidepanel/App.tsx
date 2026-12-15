@@ -224,7 +224,7 @@ export default function App() {
 
   return (
     <>
-      <div className="bg-background w-full h-screen">
+      <div className="bg-background w-full min-h-screen flow-root">
         <Header symbol={SYMBOL} name={headerName} category={isStock ? 'stocks' : 'crypto'} exchange={headerExchange} price={headerPrice} change={headerChange} href={headerHref} />
 
         <div className="m-3 rounded-xl border border-border bg-background ">
