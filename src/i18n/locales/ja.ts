@@ -127,6 +127,10 @@ export default {
       }
     }
   },
+  connectionWarning: {
+    message: 'ネットワークが不安定か、現在の地域ではこのデータソースが利用できません。データソースを切り替えてみてください。',
+    switchAction: 'データソースを切り替え →'
+  },
   connectUs: {
     title: 'お問い合わせ',
     email: {

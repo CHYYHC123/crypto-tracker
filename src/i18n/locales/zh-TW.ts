@@ -127,6 +127,10 @@ export default {
       }
     }
   },
+  connectionWarning: {
+    message: '目前網路不佳或所在地區不支援此資料來源，請嘗試切換資料來源。',
+    switchAction: '切換資料來源 →'
+  },
   connectUs: {
     title: '聯絡我們',
     email: {

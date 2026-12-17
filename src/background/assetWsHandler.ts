@@ -12,15 +12,28 @@ import { Exchange } from '@/config/exchangeConfig';
 import type { AssetItem } from '@/types/asset';
 
 // 广播 WS 链接状态
-function broadcastWSStatus(status: DataStatus): void {
+function broadcastWSStatus(status: DataStatus, isInCooldownMode: boolean, showConnectionWarning: boolean): void {
   chrome.tabs.query({}, tabs => {
     tabs.forEach(tab => {
       if (!tab.id) return;
-      chrome.tabs.sendMessage(tab.id, { type: 'ASSET_STATUS_CHANGE', data: status }, () => {
-        chrome.runtime.lastError; // 静默消费
-      });
+      chrome.tabs.sendMessage(
+        tab.id,
+        {
+          type: 'ASSET_STATUS_CHANGE',
+          data: status,
+          isInCooldownMode,
+          showConnectionWarning
+        },
+        () => {
+          chrome.runtime.lastError; // 静默消费
+        }
+      );
     });
   });
+}
+
+function broadcastCurrentWSStatus(): void {
+  broadcastWSStatus(wsManager.getDataStatus(), wsManager.isInCooldownMode(), wsManager.shouldShowConnectionWarning());
 }
 
 function handleMessage(data: any): void {
@@ -48,7 +61,15 @@ export function setupWSCallbacks(): void {
   wsManager.onMessage(handleMessage);
   wsManager.onStatusChange(status => {
     console.log('[CryptoWS] 数据状态变化:', status);
-    broadcastWSStatus(status);
+    broadcastCurrentWSStatus();
+  });
+  wsManager.onCooldownChange(inCooldown => {
+    console.log('[CryptoWS] 冷却模式变化:', inCooldown);
+    broadcastCurrentWSStatus();
+  });
+  wsManager.onConnectionWarningChange(show => {
+    console.log('[CryptoWS] 连接异常提示变化:', show);
+    broadcastCurrentWSStatus();
   });
 }
 
@@ -82,6 +103,10 @@ async function connectCryptoWS(): Promise<void> {
 
   initAssetStore(tokenList.map(s => ({ id: s.toLowerCase(), symbol: s.toUpperCase(), category: 'crypto' as const })));
 
+  // 先推送币种骨架列表，避免 REST/WS 都失败时 content 一直空白
+  const initialList = getAssetList();
+  if (initialList?.length) publishAssets(initialList);
+
   try {
     const snapshots = await getCryptoBatchPrice(exchange, tokenList);
     if (snapshots.length) {
@@ -103,8 +128,10 @@ async function connectStockWS(): Promise<void> {
   const symbolList = await getStocks();
   const symbolSet = new Set(symbolList.map(s => s.toUpperCase()));
 
-  // 1. 先用空价格初始化 Store
+  // 1. 先用空价格初始化 Store，并立即推送给 content（避免行情全失败时 UI 空白）
   initAssetStore(symbolList.map(s => ({ id: s.toLowerCase(), symbol: s.toUpperCase(), category: 'stocks' as const })));
+  const initialList = getAssetList();
+  if (initialList?.length) publishAssets(initialList);
 
   // 2. 批量拉取快照价格，预填充 Store（失败不影响 WS 连接）
   try {

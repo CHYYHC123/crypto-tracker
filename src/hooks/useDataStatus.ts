@@ -2,13 +2,12 @@ import { useState, useEffect, useRef } from 'react';
 import { DataStatus } from '@/types/index';
 
 /**
- * 监听网络数据状态的 Hook
- * - 监听 background 发送的 DATA_STATUS_CHANGE 消息
- * - 初始化时主动获取当前状态，避免错过初始状态
- * - 对于 popup，定期轮询状态（因为 popup 收不到 tabs.sendMessage 的消息）
+ * 监听网络数据状态及连接异常提示的 Hook
  */
-export function useDataStatus() {
+export function useDataStatusDetail() {
   const [status, setStatus] = useState<DataStatus>(DataStatus.OFFLINE);
+  const [isInCooldownMode, setIsInCooldownMode] = useState<boolean>(false);
+  const [showConnectionWarning, setShowConnectionWarning] = useState<boolean>(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -19,6 +18,12 @@ export function useDataStatus() {
         // 防御式校验（很重要）
         if (Object.values(DataStatus).includes(nextStatus)) {
           setStatus(nextStatus);
+        }
+        if (typeof msg.isInCooldownMode === 'boolean') {
+          setIsInCooldownMode(msg.isInCooldownMode);
+        }
+        if (typeof msg.showConnectionWarning === 'boolean') {
+          setShowConnectionWarning(msg.showConnectionWarning);
         }
       }
     };
@@ -32,6 +37,12 @@ export function useDataStatus() {
           const currentStatus = response.data as DataStatus;
           if (Object.values(DataStatus).includes(currentStatus)) {
             setStatus(currentStatus);
+          }
+          if (typeof response.isInCooldownMode === 'boolean') {
+            setIsInCooldownMode(response.isInCooldownMode);
+          }
+          if (typeof response.showConnectionWarning === 'boolean') {
+            setShowConnectionWarning(response.showConnectionWarning);
           }
         }
       });
@@ -58,5 +69,16 @@ export function useDataStatus() {
     };
   }, []);
 
+  return { status, isInCooldownMode, showConnectionWarning };
+}
+
+/**
+ * 监听网络数据状态的 Hook
+ * - 监听 background 发送的 DATA_STATUS_CHANGE 消息
+ * - 初始化时主动获取当前状态，避免错过初始状态
+ * - 对于 popup，定期轮询状态（因为 popup 收不到 tabs.sendMessage 的消息）
+ */
+export function useDataStatus() {
+  const { status } = useDataStatusDetail();
   return status;
 }

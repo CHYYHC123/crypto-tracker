@@ -7,6 +7,7 @@ export { DataStatus };
 
 export interface WsManagerConfig {
   maxRetries?: number; // 最大重试次数，默认 5
+  warnAfterRetries?: number; // 连续失败多少次后提示用户，默认 2
   baseDelay?: number; // 基础延迟（毫秒），默认 1000
   maxDelay?: number; // 最大延迟（毫秒），默认 30000
   cooldownInterval?: number; // 冷却模式重试间隔（毫秒），默认 60000 (1分钟)
@@ -15,10 +16,13 @@ export interface WsManagerConfig {
 export type MessageHandler = (data: any) => void;
 export type ConnectionHandler = () => void;
 export type StatusChangeHandler = (status: DataStatus) => void;
+export type CooldownChangeHandler = (inCooldown: boolean) => void;
+export type ConnectionWarningHandler = (show: boolean) => void;
 
 // ============ 默认配置 ============
 const DEFAULT_CONFIG: Required<WsManagerConfig> = {
   maxRetries: 5,
+  warnAfterRetries: 2,
   baseDelay: 1000,
   maxDelay: 30000,
   cooldownInterval: 60000 // 1分钟
@@ -54,6 +58,8 @@ class WsManager {
   private cooldownTimer: ReturnType<typeof setInterval> | null = null;
   // 是否处于冷却模式
   private inCooldownMode = false;
+  // 是否应向用户展示连接异常提示（早于冷却模式触发）
+  private connectionWarning = false;
 
   // 回调函数
   private messageHandler: MessageHandler | null = null;
@@ -61,6 +67,8 @@ class WsManager {
   private closeHandler: ConnectionHandler | null = null;
   private errorHandler: ConnectionHandler | null = null;
   private statusChangeHandler: StatusChangeHandler | null = null;
+  private cooldownChangeHandler: CooldownChangeHandler | null = null;
+  private connectionWarningHandler: ConnectionWarningHandler | null = null;
 
   constructor(config: WsManagerConfig = {}) {
     this.config = { ...DEFAULT_CONFIG, ...config };
@@ -217,6 +225,16 @@ class WsManager {
     return this;
   }
 
+  onCooldownChange(handler: CooldownChangeHandler): this {
+    this.cooldownChangeHandler = handler;
+    return this;
+  }
+
+  onConnectionWarningChange(handler: ConnectionWarningHandler): this {
+    this.connectionWarningHandler = handler;
+    return this;
+  }
+
   /**
    * 获取当前数据状态
    */
@@ -300,6 +318,17 @@ class WsManager {
   private resetRetryState(): void {
     this.retryCount = 0;
     this.clearRetryTimer();
+    this.setConnectionWarning(false);
+  }
+
+  /**
+   * 更新连接异常提示状态并通知回调
+   */
+  private setConnectionWarning(show: boolean): void {
+    if (this.connectionWarning === show) return;
+    this.connectionWarning = show;
+    console.log(`[WsManager] 连接异常提示: ${show}`);
+    this.connectionWarningHandler?.(show);
   }
 
   /**
@@ -326,6 +355,11 @@ class WsManager {
 
     // 增加重试计数
     this.retryCount++;
+
+    // 连续失败达到阈值后提前提示用户（不等待全部重试耗尽）
+    if (this.retryCount >= this.config.warnAfterRetries) {
+      this.setConnectionWarning(true);
+    }
 
     // 检查是否超过最大重试次数，进入冷却模式
     if (this.retryCount > this.config.maxRetries) {
@@ -405,6 +439,7 @@ class WsManager {
 
     this.inCooldownMode = true;
     this.setDataStatus(DataStatus.OFFLINE);
+    this.cooldownChangeHandler?.(true);
 
     console.log(`[WsManager] 进入冷却模式，每 ${this.config.cooldownInterval / 1000}s 尝试重连一次`);
 
@@ -422,6 +457,7 @@ class WsManager {
     if (!this.inCooldownMode) return;
 
     this.inCooldownMode = false;
+    this.cooldownChangeHandler?.(false);
 
     if (this.cooldownTimer) {
       clearInterval(this.cooldownTimer);
@@ -478,6 +514,13 @@ class WsManager {
    */
   isInCooldownMode(): boolean {
     return this.inCooldownMode;
+  }
+
+  /**
+   * 是否应展示连接异常提示
+   */
+  shouldShowConnectionWarning(): boolean {
+    return this.connectionWarning;
   }
 
   /**

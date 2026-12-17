@@ -127,6 +127,10 @@ export default {
       }
     }
   },
+  connectionWarning: {
+    message: '네트워크 상태가 불안정하거나 현재 지역에서 지원하지 않는 데이터 소스입니다. 다른 데이터 소스로 전환해 보세요.',
+    switchAction: '데이터 소스 전환 →'
+  },
   connectUs: {
     title: '문의하기',
     email: {

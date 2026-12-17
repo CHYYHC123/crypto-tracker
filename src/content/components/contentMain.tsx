@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { AlertTriangle, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { defaultDataSource, type ExchangeType } from '@/config/exchangeConfig';
 import { getDataSource } from '@/utils/local';
 
@@ -13,7 +15,7 @@ import { CoinsHeader } from '@/content/components/coinsHeader';
 
 // hooks
 import { usePriceAlertManager } from '@/hooks/usePriceAlertManager';
-import { useDataStatus } from '@/hooks/useDataStatus';
+import { useDataStatusDetail } from '@/hooks/useDataStatus';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePriceAlerts } from '@/content/hooks/usePriceAlerts';
 import { useGlobalAlerts } from '@/content/hooks/useGlobalAlerts';
@@ -57,7 +59,15 @@ export default function ContentMain() {
   const isMobile = useIsMobile();
 
   // 网络状态
-  const status = useDataStatus();
+  const { status, showConnectionWarning } = useDataStatusDetail();
+  const { t: tWarn } = useTranslation('translation', { keyPrefix: 'connectionWarning' });
+  const [warningDismissed, setWarningDismissed] = useState(false);
+
+  useEffect(() => {
+    if (!showConnectionWarning) {
+      setWarningDismissed(false);
+    }
+  }, [showConnectionWarning, dataSource]);
 
   // 管理预警消息
   usePriceAlertManager(tokens);
@@ -121,6 +131,25 @@ export default function ContentMain() {
             <div className="shrink-0">
               <CoinsHeader status={status} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} displayToken={tokens?.length > 0 ? tokens[0] : null} exchange={dataSource} priceAlerts={priceAlerts} onRefresh={refreshData} />
             </div>
+
+            {/* 连接异常提示（折叠时也不隐藏） */}
+            {showConnectionWarning && !warningDismissed && (
+              <div className="shrink-0 mx-2 mb-2 flex items-start gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1.5 text-[10px] leading-snug">
+                <AlertTriangle size={13} className="mt-0.5 shrink-0 text-amber-500" />
+                <p className="min-w-0 flex-1 text-foreground">{tWarn('message')}</p>
+                <button
+                  type="button"
+                  onClick={e => {
+                    e.stopPropagation();
+                    setWarningDismissed(true);
+                  }}
+                  className="shrink-0 text-muted hover:text-foreground cursor-pointer"
+                  aria-label="Close"
+                >
+                  <X size={12} />
+                </button>
+              </div>
+            )}
 
             {/* 可滚动的中间内容区域 */}
             <AnimatePresence>

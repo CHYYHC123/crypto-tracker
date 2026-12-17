@@ -127,6 +127,10 @@ export default {
       }
     }
   },
+  connectionWarning: {
+    message: '当前网络不佳或所在地区不支持该数据源，请尝试切换数据源。',
+    switchAction: '切换数据源 →'
+  },
   connectUs: {
     title: '联系我们',
     email: {

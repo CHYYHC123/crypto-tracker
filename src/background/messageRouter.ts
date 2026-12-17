@@ -31,7 +31,8 @@ async function handleGetDataStatus(_msg: any, sendResponse: SendResponse): Promi
   sendResponse({
     success: true,
     data: wsManager.getDataStatus(),
-    isInCooldownMode: wsManager.isInCooldownMode()
+    isInCooldownMode: wsManager.isInCooldownMode(),
+    showConnectionWarning: wsManager.shouldShowConnectionWarning()
   });
 }
 

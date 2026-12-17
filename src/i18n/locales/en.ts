@@ -127,6 +127,10 @@ export default {
       }
     }
   },
+  connectionWarning: {
+    message: 'Network unstable or this data source is unavailable in your region. Please try switching data sources.',
+    switchAction: 'Switch Data Source →'
+  },
   connectUs: {
     title: 'Contact Us',
     email: {

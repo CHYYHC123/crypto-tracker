@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { AlertTriangle, X } from 'lucide-react';
 import { usePriceFetcher } from '@/popup/hooks/usePriceFetcher';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
 import { defaultDataSource, type ExchangeType } from '@/config/exchangeConfig';
 import { getDataSource } from '@/utils/local';
+import { useDataStatusDetail } from '@/hooks/useDataStatus';
 
 // @ts-ignore
 import ActionMenu from '@/components/common/ActionMenu';
@@ -29,8 +32,18 @@ import AssetListSkeleton from '@/popup/components/AssetListSkeleton';
 
 export default function PopupContent() {
   const { t } = useTranslation('translation', { keyPrefix: 'popup.home.actionMenu' });
+  const { t: tWarn } = useTranslation('translation', { keyPrefix: 'connectionWarning' });
+  const navigate = useNavigate();
   const { assetType: modeType } = useAssetType();
   const [dataSource, setDataSourceState] = useState<ExchangeType>(defaultDataSource);
+  const { showConnectionWarning } = useDataStatusDetail();
+  const [warningDismissed, setWarningDismissed] = useState(false);
+
+  useEffect(() => {
+    if (!showConnectionWarning) {
+      setWarningDismissed(false);
+    }
+  }, [showConnectionWarning, dataSource]);
 
   useEffect(() => {
     getDataSource().then(setDataSourceState).catch(() => {});
@@ -124,6 +137,30 @@ export default function PopupContent() {
         <Header />
 
         <TokenSearch mode={modeType} tokens={tokens} onTokenAdded={handleTokenAdded} />
+
+        {showConnectionWarning && !warningDismissed && (
+          <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-[11px] leading-relaxed">
+            <AlertTriangle size={15} className="mt-0.5 shrink-0 text-amber-500" />
+            <div className="min-w-0 flex-1">
+              <p className="text-foreground">{tWarn('message')}</p>
+              <button
+                type="button"
+                onClick={() => navigate('/data-source', { state: { dataSource } })}
+                className="mt-1 text-[11px] font-medium text-primary hover:underline cursor-pointer"
+              >
+                {tWarn('switchAction')}
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => setWarningDismissed(true)}
+              className="shrink-0 text-muted hover:text-foreground cursor-pointer"
+              aria-label="Close"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
 
         {skeletonLoading ? (
           <AssetListSkeleton count={5} />

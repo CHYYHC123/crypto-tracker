@@ -11,19 +11,17 @@ export function useAssetTokens(): [AssetItem[], React.Dispatch<React.SetStateAct
   const [tokens, setTokens] = useState<AssetItem[]>([]);
 
   useEffect(() => {
-    function handleMessage(msg: any) {
-      if (msg.type !== 'UPDATE_ASSET_PRICE' || !msg.data) return;
-
+    function applyList(data: AssetItem[]) {
       setTokens(prevTokens => {
-        if (!prevTokens.length || prevTokens.length !== msg.data.length) return msg.data;
+        if (!prevTokens.length || prevTokens.length !== data.length) return data;
 
         // 资产类型切换时，symbol 集合会发生变化，需直接替换，否则长度相同时旧引用不会更新
         const prevSymbols = prevTokens.map(t => t.symbol.toUpperCase()).join(',');
-        const newSymbols = msg.data.map((t: AssetItem) => t.symbol.toUpperCase()).join(',');
-        if (prevSymbols !== newSymbols) return msg.data;
+        const newSymbols = data.map((t: AssetItem) => t.symbol.toUpperCase()).join(',');
+        if (prevSymbols !== newSymbols) return data;
 
         const updatedMap = new Map<string, AssetItem>();
-        msg.data.forEach((token: AssetItem) => {
+        data.forEach((token: AssetItem) => {
           updatedMap.set(token.symbol.toUpperCase(), token);
         });
 
@@ -46,6 +44,19 @@ export function useAssetTokens(): [AssetItem[], React.Dispatch<React.SetStateAct
         return hasChanges ? newTokens : prevTokens;
       });
     }
+
+    function handleMessage(msg: any) {
+      if (msg.type !== 'UPDATE_ASSET_PRICE' || !msg.data) return;
+      applyList(msg.data);
+    }
+
+    // 挂载时主动拉取一次，避免错过 background 初始化推送（尤其是 REST/WS 都失败时）
+    chrome.runtime.sendMessage({ type: 'GET_LATEST_PRICES' }, response => {
+      if (chrome.runtime.lastError) return;
+      if (response?.success && Array.isArray(response.data) && response.data.length) {
+        applyList(response.data);
+      }
+    });
 
     chrome.runtime.onMessage.addListener(handleMessage);
     return () => chrome.runtime.onMessage.removeListener(handleMessage);

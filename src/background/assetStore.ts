@@ -86,15 +86,13 @@ export function triggerSelfHeal(asyncInit: () => Promise<void>): void {
 }
 
 function _publish(list: AssetItem[]): void {
-  chrome.tabs.query({ active: true, currentWindow: true }, tabs => {
-    // console.log('list', list[0].price > 100_000 ? list : '');
-    if (tabs.length === 0 || chrome.runtime.lastError) return;
+  // 广播到所有标签页，避免仅推送到当前活动页时其他页面的 content 一直空白
+  chrome.tabs.query({}, tabs => {
+    if (chrome.runtime.lastError) return;
     tabs.forEach(tab => {
       if (!tab.id) return;
       chrome.tabs.sendMessage(tab.id, { type: 'UPDATE_ASSET_PRICE', data: list }, () => {
-        if (chrome.runtime.lastError) {
-          console.warn('[AssetStore] sendMessage 失败:', chrome.runtime.lastError.message);
-        }
+        chrome.runtime.lastError; // 静默消费（页面可能未注入 content script）
       });
     });
   });
