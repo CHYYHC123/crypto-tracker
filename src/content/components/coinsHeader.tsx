@@ -68,7 +68,7 @@ export const CoinsHeader = memo(({ status, collapsed, displayToken, priceAlerts,
           )}
         </div>
       ) : (
-        <h2 className="text-sm font-semibold text-foreground-bold">Crypto Prices</h2>
+        <h2 className="text-sm font-semibold text-foreground-bold">Crypto Tracker</h2>
       )}
 
       <div className="flex gap-2 items-center ml-2">

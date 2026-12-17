@@ -139,6 +139,9 @@ export default {
     save: 'Save Settings'
   },
   content: {
+    home: {
+      refresh: 'Refresh'
+    }
   },
   sidepanel: {
     interval: {

@@ -138,7 +138,11 @@ export default {
     cancel: 'キャンセル',
     save: '設定を保存'
   },
-  content: {},
+  content: {
+    home: {
+      refresh: '更新'
+    }
+  },
   sidepanel: {
     interval: {
       '1m': '1分',

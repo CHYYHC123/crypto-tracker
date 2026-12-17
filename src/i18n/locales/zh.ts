@@ -139,7 +139,9 @@ export default {
     save: '保存设置'
   },
   content: {
-    home: {}
+    home: {
+      refresh: '刷新'
+    }
   },
   sidepanel: {
     interval: {

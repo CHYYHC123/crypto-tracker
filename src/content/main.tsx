@@ -1,6 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { I18nextProvider } from 'react-i18next';
 import ContentMain from './components/contentMain.tsx';
+import { contentI18n, initContentI18n } from './i18n';
 import { initTheme } from '@/utils/theme';
 import { getTheme } from '@/utils/local';
 import tailwindStyles from '@/assets/css/tailwindcss.css?inline';
@@ -51,6 +53,7 @@ mountNode.setAttribute('data-notranslate', 'true');
 shadowRoot.appendChild(mountNode);
 
 let root: Root | null = null;
+let stopWatchLanguage: (() => void) | null = null;
 
 // 清理函数：移除注入的 content 元素
 function cleanup() {
@@ -61,6 +64,7 @@ function cleanup() {
       root = null;
     }
     stopWatchTheme();
+    stopWatchLanguage?.();
     // 移除容器元素
     const existingContainer = document.getElementById('shadow-content-container');
     if (existingContainer) existingContainer.remove();
@@ -109,13 +113,22 @@ function setupExtensionStatusChecker() {
   }, 1000);
 }
 
-// 先渲染 React 组件
-root = createRoot(mountNode);
-root.render(
-  <StrictMode>
-    <ContentMain />
-  </StrictMode>
-);
+// 先加载语言（内容脚本使用独立的 i18n 实例），再渲染 React 组件
+initContentI18n()
+  .then(stop => {
+    stopWatchLanguage = stop;
+  })
+  .catch(() => {})
+  .finally(() => {
+    root = createRoot(mountNode);
+    root.render(
+      <StrictMode>
+        <I18nextProvider i18n={contentI18n}>
+          <ContentMain />
+        </I18nextProvider>
+      </StrictMode>
+    );
 
-// 渲染完成后再初始化扩展状态检查
-setupExtensionStatusChecker();
+    // 渲染完成后再初始化扩展状态检查
+    setupExtensionStatusChecker();
+  });

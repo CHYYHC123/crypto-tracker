@@ -138,7 +138,11 @@ export default {
     cancel: '취소',
     save: '설정 저장'
   },
-  content: {},
+  content: {
+    home: {
+      refresh: '새로고침'
+    }
+  },
   sidepanel: {
     interval: {
       '1m': '1분',

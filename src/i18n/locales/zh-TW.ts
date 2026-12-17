@@ -139,7 +139,9 @@ export default {
     save: '儲存設定'
   },
   content: {
-    home: {}
+    home: {
+      refresh: '重新整理'
+    }
   },
   sidepanel: {
     interval: {
