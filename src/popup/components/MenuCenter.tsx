@@ -87,6 +87,14 @@ const MenuCenter = () => {
         </ActionMenuItem>
         <ActionMenuItem
           onClick={() => {
+            navigate('/recommended-tools');
+            handleClose();
+          }}
+        >
+          {t('recommendedTools')}
+        </ActionMenuItem>
+        <ActionMenuItem
+          onClick={() => {
             navigate('/connect-us');
             handleClose();
           }}

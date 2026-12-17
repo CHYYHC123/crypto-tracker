@@ -11,6 +11,7 @@ export default {
         connectUs: '联系我们',
         language: '语言 ({{language}})',
         theme: '主题',
+        recommendedTools: '推荐工具',
         exportingData: '正在导出数据...',
         exchange: {
           BN: '币安现货',
@@ -101,6 +102,31 @@ export default {
     needVpn: '需要 VPN',
     noVpn: '无需 VPN'
   },
+  recommendedTools: {
+    title: '推荐工具',
+    notice: '以下为常用网络工具推荐，通过邀请链接注册可享专属优惠，同时也能支持本项目持续维护。',
+    networkSectionTitle: '网络与隐私',
+    featuredBadge: '推荐',
+    visit: '前往',
+    items: {
+      peiqian: {
+        name: '赔钱机场',
+        desc: '高性价比高速稳定节点，适合日常浏览与行情访问。'
+      },
+      mojie: {
+        name: '魔戒 (Mojie)',
+        desc: '按量付费不限时长，灵活轻便，适合备用或低频使用。'
+      },
+      efan: {
+        name: 'efan',
+        desc: '多地区高速线路，连接稳定，访问海外服务更流畅。'
+      },
+      liangxinyun: {
+        name: '良心云',
+        desc: '四网高可靠互联，响应迅速，兼顾速度与性价比。'
+      }
+    }
+  },
   connectUs: {
     title: '联系我们',
     email: {
@@ -139,8 +165,8 @@ export default {
     save: '保存设置'
   },
   assetLink: {
-    openCrypto: '在 {{exchange}} 查看 {{symbol}}/USDT',
-    openStock: '在 {{exchange}} 查看 {{symbol}}'
+    openCrypto: '交易 {{symbol}}',
+    openStock: '交易 {{symbol}}'
   },
   content: {
     home: {

@@ -11,6 +11,7 @@ export default {
         connectUs: '문의하기',
         language: '언어 ({{language}})',
         theme: '테마',
+        recommendedTools: '추천 도구',
         exportingData: '데이터 내보내는 중...',
         exchange: {
           BN: 'BN 현물',
@@ -101,6 +102,31 @@ export default {
     needVpn: 'VPN 필요',
     noVpn: 'VPN 불필요'
   },
+  recommendedTools: {
+    title: '추천 도구',
+    notice: '자주 사용하는 네트워크 도구 추천입니다. 초대 링크로 가입하시면 혜택을 받을 수 있으며 프로젝트 유지보수에도 도움이 됩니다.',
+    networkSectionTitle: '네트워크 및 개인정보',
+    featuredBadge: '추천',
+    visit: '이동',
+    items: {
+      peiqian: {
+        name: 'Peiqian',
+        desc: '가성비 좋은 고속 안정 노드로 일상 브라우징과 시세 조회에 적합합니다.'
+      },
+      mojie: {
+        name: 'Mojie',
+        desc: '기간 제한 없는 종량제 요금으로 백업용이나 가벼운 사용에 편리합니다.'
+      },
+      efan: {
+        name: 'efan',
+        desc: '다지역 고속 회선으로 안정적인 연결과 쾌적한 해외 서비스 이용을 지원합니다.'
+      },
+      liangxinyun: {
+        name: 'Liangxinyun',
+        desc: '고신뢰 멀티 회선 연동으로 빠른 응답 속도와 뛰어난 가성비를 제공합니다.'
+      }
+    }
+  },
   connectUs: {
     title: '문의하기',
     email: {
@@ -139,8 +165,8 @@ export default {
     save: '설정 저장'
   },
   assetLink: {
-    openCrypto: '{{exchange}}에서 {{symbol}}/USDT 열기',
-    openStock: '{{exchange}}에서 {{symbol}} 열기'
+    openCrypto: '{{symbol}} 거래',
+    openStock: '{{symbol}} 거래'
   },
   content: {
     home: {

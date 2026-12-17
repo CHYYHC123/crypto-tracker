@@ -11,6 +11,7 @@ export default {
         connectUs: '聯絡我們',
         language: '語言 ({{language}})',
         theme: '主題',
+        recommendedTools: '推薦工具',
         exportingData: '正在匯出資料...',
         exchange: {
           BN: '幣安現貨',
@@ -101,6 +102,31 @@ export default {
     needVpn: '需要 VPN',
     noVpn: '無需 VPN'
   },
+  recommendedTools: {
+    title: '推薦工具',
+    notice: '以下為常用網路工具推薦，透過邀請連結註冊可享專屬優惠，同時也能支持本專案持續維護。',
+    networkSectionTitle: '網路與隱私',
+    featuredBadge: '推薦',
+    visit: '前往',
+    items: {
+      peiqian: {
+        name: '賠錢機場',
+        desc: '高性價比高速穩定節點，適合日常瀏覽與行情存取。'
+      },
+      mojie: {
+        name: '魔戒 (Mojie)',
+        desc: '按量付費不限時長，靈活輕便，適合備用或低頻使用。'
+      },
+      efan: {
+        name: 'efan',
+        desc: '多地區高速線路，連線穩定，存取海外服務更流暢。'
+      },
+      liangxinyun: {
+        name: '良心雲',
+        desc: '四網高可靠互聯，回應迅速，兼顧速度與性價比。'
+      }
+    }
+  },
   connectUs: {
     title: '聯絡我們',
     email: {
@@ -139,8 +165,8 @@ export default {
     save: '儲存設定'
   },
   assetLink: {
-    openCrypto: '在 {{exchange}} 查看 {{symbol}}/USDT',
-    openStock: '在 {{exchange}} 查看 {{symbol}}'
+    openCrypto: '交易 {{symbol}}',
+    openStock: '交易 {{symbol}}'
   },
   content: {
     home: {

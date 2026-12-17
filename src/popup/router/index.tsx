@@ -29,6 +29,10 @@ export const router = createHashRouter([
       {
         path: '/theme',
         lazy: () => import('@/popup/pages/Theme').then(m => ({ Component: m.default }))
+      },
+      {
+        path: '/recommended-tools',
+        lazy: () => import('@/popup/pages/RecommendedTools').then(m => ({ Component: m.default }))
       }
     ]
   }

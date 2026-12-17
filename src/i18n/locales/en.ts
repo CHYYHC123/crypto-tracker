@@ -11,6 +11,7 @@ export default {
         connectUs: 'Contact Us',
         language: 'Language ({{language}})',
         theme:"Theme",
+        recommendedTools: 'Recommended Tools',
         exportingData: 'Exporting data...',
         exchange: {
           BN: 'BN Spot',
@@ -101,6 +102,31 @@ export default {
     needVpn: 'Need VPN',
     noVpn: 'No VPN'
   },
+  recommendedTools: {
+    title: 'Recommended Tools',
+    notice: 'Here are curated network tools. Signing up via these referral links gives you perks and helps support ongoing maintenance.',
+    networkSectionTitle: 'Network & Privacy',
+    featuredBadge: 'Featured',
+    visit: 'Open',
+    items: {
+      peiqian: {
+        name: 'Peiqian',
+        desc: 'Budget-friendly high-speed nodes for smooth browsing and market data access.'
+      },
+      mojie: {
+        name: 'Mojie',
+        desc: 'Pay-as-you-go traffic with no expiration, great for flexible or backup use.'
+      },
+      efan: {
+        name: 'efan',
+        desc: 'Reliable multi-region high-speed routes for seamless global access.'
+      },
+      liangxinyun: {
+        name: 'Liangxinyun',
+        desc: 'High-reliability multi-carrier routing with fast response and great value.'
+      }
+    }
+  },
   connectUs: {
     title: 'Contact Us',
     email: {
@@ -139,8 +165,8 @@ export default {
     save: 'Save Settings'
   },
   assetLink: {
-    openCrypto: 'Open {{symbol}}/USDT on {{exchange}}',
-    openStock: 'Open {{symbol}} on {{exchange}}'
+    openCrypto: 'Trade {{symbol}}',
+    openStock: 'Trade {{symbol}}'
   },
   content: {
     home: {

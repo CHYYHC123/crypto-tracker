@@ -89,6 +89,16 @@ export default function ConnectUs() {
               </div>
             </div>
 
+            {/* Notice */}
+            <div className="mt-4 flex gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
+              <Info size={16} className="text-primary shrink-0" />
+              <p className="text-[10px] leading-relaxed text-muted">
+                {t('support.usdtNotice')} <span className="text-success font-medium">USDT</span>.
+                <br />
+                {t('support.networkNotice')}
+              </p>
+            </div>
+
             {/* Address Table */}
             <div className="mt-4 overflow-hidden rounded-xl border border-border">
               {/* Header */}
@@ -113,16 +123,6 @@ export default function ConnectUs() {
                   <CopyButton text={item.address} />
                 </div>
               ))}
-            </div>
-
-            {/* Notice */}
-            <div className="mt-4 flex gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3">
-              <Info size={16} className="text-primary shrink-0" />
-              <p className="text-[10px] leading-relaxed text-muted">
-                {t('support.usdtNotice')} <span className="text-success font-medium">USDT</span>.
-                <br />
-                {t('support.networkNotice')}
-              </p>
             </div>
           </div>
         </section>
