@@ -1,5 +1,5 @@
 // 此文件由 scripts/getToken.js 自动生成，请勿手动修改
-// 更新时间: 2026/10/19 15:10:22
+// 更新时间: 2026/12/17 15:59:03
 // platform 位运算: BN=1, OKX=2, Gate=4  （示例: 7 = 全部支持, 6 = OKX+Gate）
 export const SUPPORTED_TOKENS = [
   {
@@ -48,7 +48,7 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "ACE",
-    "platform": 7
+    "platform": 5
   },
   {
     "symbol": "ACH",
@@ -80,7 +80,7 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "AERO",
-    "platform": 5
+    "platform": 7
   },
   {
     "symbol": "AEVO",
@@ -159,12 +159,20 @@ export const SUPPORTED_TOKENS = [
     "platform": 5
   },
   {
+    "symbol": "ANTB",
+    "platform": 1
+  },
+  {
     "symbol": "APE",
     "platform": 7
   },
   {
     "symbol": "API3",
     "platform": 7
+  },
+  {
+    "symbol": "APPB",
+    "platform": 1
   },
   {
     "symbol": "APT",
@@ -197,6 +205,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "ARPA",
     "platform": 5
+  },
+  {
+    "symbol": "ARTYB",
+    "platform": 1
   },
   {
     "symbol": "ASMLB",
@@ -241,10 +253,6 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "AUCTION",
     "platform": 7
-  },
-  {
-    "symbol": "AUDF",
-    "platform": 2
   },
   {
     "symbol": "AUDIO",
@@ -415,8 +423,16 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
+    "symbol": "BOTB",
+    "platform": 1
+  },
+  {
     "symbol": "BREV",
     "platform": 7
+  },
+  {
+    "symbol": "BRKBB",
+    "platform": 1
   },
   {
     "symbol": "BRL1",
@@ -427,11 +443,19 @@ export const SUPPORTED_TOKENS = [
     "platform": 1
   },
   {
+    "symbol": "BSPB",
+    "platform": 1
+  },
+  {
     "symbol": "BTC",
     "platform": 7
   },
   {
     "symbol": "BTTC",
+    "platform": 1
+  },
+  {
+    "symbol": "BYDB",
     "platform": 1
   },
   {
@@ -529,6 +553,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "CORE",
     "platform": 6
+  },
+  {
+    "symbol": "COSTB",
+    "platform": 1
   },
   {
     "symbol": "COTI",
@@ -723,10 +751,6 @@ export const SUPPORTED_TOKENS = [
     "platform": 5
   },
   {
-    "symbol": "EPIC",
-    "platform": 5
-  },
-  {
     "symbol": "ERA",
     "platform": 5
   },
@@ -763,7 +787,23 @@ export const SUPPORTED_TOKENS = [
     "platform": 1
   },
   {
+    "symbol": "EWJB",
+    "platform": 1
+  },
+  {
+    "symbol": "EWTB",
+    "platform": 1
+  },
+  {
     "symbol": "EWYB",
+    "platform": 1
+  },
+  {
+    "symbol": "EWZB",
+    "platform": 1
+  },
+  {
+    "symbol": "EWZSB",
     "platform": 1
   },
   {
@@ -827,6 +867,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 5
   },
   {
+    "symbol": "FRHCB",
+    "platform": 1
+  },
+  {
     "symbol": "FTT",
     "platform": 5
   },
@@ -853,6 +897,14 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "GENIUS",
     "platform": 5
+  },
+  {
+    "symbol": "GEVB",
+    "platform": 1
+  },
+  {
+    "symbol": "GIGADEVB",
+    "platform": 1
   },
   {
     "symbol": "GIGGLE",
@@ -995,6 +1047,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 5
   },
   {
+    "symbol": "IBITB",
+    "platform": 1
+  },
+  {
     "symbol": "IBMB",
     "platform": 1
   },
@@ -1005,6 +1061,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "ID",
     "platform": 7
+  },
+  {
+    "symbol": "IGVB",
+    "platform": 1
   },
   {
     "symbol": "ILV",
@@ -1057,6 +1117,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "IRYS",
     "platform": 6
+  },
+  {
+    "symbol": "IWMB",
+    "platform": 1
   },
   {
     "symbol": "JASMY",
@@ -1133,6 +1197,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "KSM",
     "platform": 7
+  },
+  {
+    "symbol": "KSTRB",
+    "platform": 1
   },
   {
     "symbol": "LA",
@@ -1259,12 +1327,16 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
+    "symbol": "MELIB",
+    "platform": 1
+  },
+  {
     "symbol": "MEME",
     "platform": 7
   },
   {
     "symbol": "MENGO",
-    "platform": 6
+    "platform": 2
   },
   {
     "symbol": "MERL",
@@ -1291,6 +1363,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
+    "symbol": "MINIMAXB",
+    "platform": 1
+  },
+  {
     "symbol": "MIRA",
     "platform": 5
   },
@@ -1304,7 +1380,7 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "MON",
-    "platform": 6
+    "platform": 7
   },
   {
     "symbol": "MOODENG",
@@ -1357,10 +1433,6 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "MVLLB",
     "platform": 1
-  },
-  {
-    "symbol": "NAVX",
-    "platform": 6
   },
   {
     "symbol": "NBISB",
@@ -1421,6 +1493,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "NOT",
     "platform": 7
+  },
+  {
+    "symbol": "NUB",
+    "platform": 1
   },
   {
     "symbol": "NVDAB",
@@ -1564,7 +1640,7 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "PNUT",
-    "platform": 7
+    "platform": 6
   },
   {
     "symbol": "POL",
@@ -1577,6 +1653,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "PONS",
     "platform": 6
+  },
+  {
+    "symbol": "POPMARTB",
+    "platform": 1
   },
   {
     "symbol": "POR",
@@ -1592,6 +1672,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "POWR",
+    "platform": 5
+  },
+  {
+    "symbol": "PREDICT",
     "platform": 5
   },
   {
@@ -1661,10 +1745,6 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "QTUM",
     "platform": 7
-  },
-  {
-    "symbol": "QUICK",
-    "platform": 5
   },
   {
     "symbol": "RAD",
@@ -1752,7 +1832,7 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "RVN",
-    "platform": 7
+    "platform": 5
   },
   {
     "symbol": "RWUSD",
@@ -1799,10 +1879,6 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
-    "symbol": "SD",
-    "platform": 6
-  },
-  {
     "symbol": "SECZB",
     "platform": 1
   },
@@ -1835,12 +1911,20 @@ export const SUPPORTED_TOKENS = [
     "platform": 5
   },
   {
+    "symbol": "SKDDB",
+    "platform": 1
+  },
+  {
     "symbol": "SKHYB",
     "platform": 1
   },
   {
     "symbol": "SKL",
     "platform": 7
+  },
+  {
+    "symbol": "SKUUB",
+    "platform": 1
   },
   {
     "symbol": "SKY",
@@ -1907,6 +1991,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 1
   },
   {
+    "symbol": "SOXXB",
+    "platform": 1
+  },
+  {
     "symbol": "SPACE",
     "platform": 2
   },
@@ -1959,6 +2047,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
+    "symbol": "STRN",
+    "platform": 2
+  },
+  {
     "symbol": "STX",
     "platform": 7
   },
@@ -2007,6 +2099,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 7
   },
   {
+    "symbol": "TENCENTB",
+    "platform": 1
+  },
+  {
     "symbol": "TFUEL",
     "platform": 5
   },
@@ -2029,6 +2125,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "TLM",
     "platform": 5
+  },
+  {
+    "symbol": "TMFB",
+    "platform": 1
   },
   {
     "symbol": "TNSR",
@@ -2076,6 +2176,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "TST",
+    "platform": 1
+  },
+  {
+    "symbol": "TTWOB",
     "platform": 1
   },
   {
@@ -2163,10 +2267,6 @@ export const SUPPORTED_TOKENS = [
     "platform": 6
   },
   {
-    "symbol": "VELODROME",
-    "platform": 7
-  },
-  {
     "symbol": "VET",
     "platform": 5
   },
@@ -2177,6 +2277,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "VIRTUAL",
     "platform": 7
+  },
+  {
+    "symbol": "VSTB",
+    "platform": 1
   },
   {
     "symbol": "VTHO",
@@ -2251,7 +2355,19 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XABBV",
+    "platform": 2
+  },
+  {
+    "symbol": "XACN",
+    "platform": 2
+  },
+  {
     "symbol": "XADBE",
+    "platform": 2
+  },
+  {
+    "symbol": "XADI",
     "platform": 2
   },
   {
@@ -2279,7 +2395,15 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XAMGN",
+    "platform": 2
+  },
+  {
     "symbol": "XAMZN",
+    "platform": 2
+  },
+  {
+    "symbol": "XANT",
     "platform": 2
   },
   {
@@ -2311,11 +2435,27 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XAXTI",
+    "platform": 2
+  },
+  {
+    "symbol": "XBAC",
+    "platform": 2
+  },
+  {
     "symbol": "XBB",
     "platform": 2
   },
   {
     "symbol": "XBE",
+    "platform": 2
+  },
+  {
+    "symbol": "XBIDU",
+    "platform": 2
+  },
+  {
+    "symbol": "XBILI",
     "platform": 2
   },
   {
@@ -2335,11 +2475,19 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XBWET",
+    "platform": 2
+  },
+  {
     "symbol": "XBX",
     "platform": 2
   },
   {
     "symbol": "XCBRS",
+    "platform": 2
+  },
+  {
+    "symbol": "XCEG",
     "platform": 2
   },
   {
@@ -2363,6 +2511,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XCOST",
+    "platform": 2
+  },
+  {
     "symbol": "XCRCL",
     "platform": 2
   },
@@ -2372,6 +2524,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XCRM",
+    "platform": 2
+  },
+  {
+    "symbol": "XCRML",
     "platform": 2
   },
   {
@@ -2387,7 +2543,27 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XCVNA",
+    "platform": 2
+  },
+  {
+    "symbol": "XCYPH",
+    "platform": 2
+  },
+  {
+    "symbol": "XDDOG",
+    "platform": 2
+  },
+  {
     "symbol": "XDELL",
+    "platform": 2
+  },
+  {
+    "symbol": "XDIS",
+    "platform": 2
+  },
+  {
+    "symbol": "XDJT",
     "platform": 2
   },
   {
@@ -2423,6 +2599,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XFLEX",
+    "platform": 2
+  },
+  {
     "symbol": "XFLNC",
     "platform": 2
   },
@@ -2435,7 +2615,15 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XGE",
+    "platform": 2
+  },
+  {
     "symbol": "XGEV",
+    "platform": 2
+  },
+  {
+    "symbol": "XGILD",
     "platform": 2
   },
   {
@@ -2455,6 +2643,14 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XGS",
+    "platform": 2
+  },
+  {
+    "symbol": "XGTLB",
+    "platform": 2
+  },
+  {
     "symbol": "XHIMS",
     "platform": 2
   },
@@ -2467,7 +2663,23 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XHUT",
+    "platform": 2
+  },
+  {
+    "symbol": "XIAOMIB",
+    "platform": 1
+  },
+  {
+    "symbol": "XIBKR",
+    "platform": 2
+  },
+  {
     "symbol": "XIBM",
+    "platform": 2
+  },
+  {
+    "symbol": "XILMN",
     "platform": 2
   },
   {
@@ -2503,6 +2715,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XJPM",
+    "platform": 2
+  },
+  {
     "symbol": "XKLAC",
     "platform": 2
   },
@@ -2512,6 +2728,14 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XKORU",
+    "platform": 2
+  },
+  {
+    "symbol": "XKSTR",
+    "platform": 2
+  },
+  {
+    "symbol": "XKUAISHOU",
     "platform": 2
   },
   {
@@ -2539,7 +2763,39 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XMARA",
+    "platform": 2
+  },
+  {
+    "symbol": "XMCD",
+    "platform": 2
+  },
+  {
+    "symbol": "XMEITUAN",
+    "platform": 2
+  },
+  {
     "symbol": "XMETA",
+    "platform": 2
+  },
+  {
+    "symbol": "XMINIMAX",
+    "platform": 2
+  },
+  {
+    "symbol": "XMP",
+    "platform": 2
+  },
+  {
+    "symbol": "XMPWR",
+    "platform": 2
+  },
+  {
+    "symbol": "XMRK",
+    "platform": 2
+  },
+  {
+    "symbol": "XMRNA",
     "platform": 2
   },
   {
@@ -2552,6 +2808,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XMSTR",
+    "platform": 2
+  },
+  {
+    "symbol": "XMSTU",
     "platform": 2
   },
   {
@@ -2571,7 +2831,15 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XNET",
+    "platform": 2
+  },
+  {
     "symbol": "XNFLX",
+    "platform": 2
+  },
+  {
+    "symbol": "XNKE",
     "platform": 2
   },
   {
@@ -2584,6 +2852,18 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XNVDA",
+    "platform": 2
+  },
+  {
+    "symbol": "XNVDL",
+    "platform": 2
+  },
+  {
+    "symbol": "XNVO",
+    "platform": 2
+  },
+  {
+    "symbol": "XOKLO",
     "platform": 2
   },
   {
@@ -2611,7 +2891,23 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XPANW",
+    "platform": 2
+  },
+  {
+    "symbol": "XPDD",
+    "platform": 2
+  },
+  {
     "symbol": "XPENG",
+    "platform": 2
+  },
+  {
+    "symbol": "XPEP",
+    "platform": 2
+  },
+  {
+    "symbol": "XPFE",
     "platform": 2
   },
   {
@@ -2632,6 +2928,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XPURR",
+    "platform": 2
+  },
+  {
+    "symbol": "XPYPL",
     "platform": 2
   },
   {
@@ -2659,6 +2959,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XRIOT",
+    "platform": 2
+  },
+  {
     "symbol": "XRIVN",
     "platform": 2
   },
@@ -2673,6 +2977,10 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "XRP",
     "platform": 7
+  },
+  {
+    "symbol": "XSECZ",
+    "platform": 2
   },
   {
     "symbol": "XSHAZ",
@@ -2695,7 +3003,15 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XSKDD",
+    "platform": 2
+  },
+  {
     "symbol": "XSKHY",
+    "platform": 2
+  },
+  {
+    "symbol": "XSKUU",
     "platform": 2
   },
   {
@@ -2716,6 +3032,10 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XSNXX",
+    "platform": 2
+  },
+  {
+    "symbol": "XSOFI",
     "platform": 2
   },
   {
@@ -2751,11 +3071,19 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XTEAM",
+    "platform": 2
+  },
+  {
+    "symbol": "XTEM",
+    "platform": 2
+  },
+  {
     "symbol": "XTER",
     "platform": 6
   },
   {
-    "symbol": "XTESTA",
+    "symbol": "XTLT",
     "platform": 2
   },
   {
@@ -2795,6 +3123,14 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XTWST",
+    "platform": 2
+  },
+  {
+    "symbol": "XTXN",
+    "platform": 2
+  },
+  {
     "symbol": "XTZ",
     "platform": 7
   },
@@ -2823,8 +3159,16 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XV",
+    "platform": 2
+  },
+  {
     "symbol": "XVG",
     "platform": 1
+  },
+  {
+    "symbol": "XVICR",
+    "platform": 2
   },
   {
     "symbol": "XVRT",
@@ -2843,6 +3187,10 @@ export const SUPPORTED_TOKENS = [
     "platform": 2
   },
   {
+    "symbol": "XWMT",
+    "platform": 2
+  },
+  {
     "symbol": "XXBI",
     "platform": 2
   },
@@ -2852,6 +3200,14 @@ export const SUPPORTED_TOKENS = [
   },
   {
     "symbol": "XXLE",
+    "platform": 2
+  },
+  {
+    "symbol": "XXOM",
+    "platform": 2
+  },
+  {
+    "symbol": "XZHONGJI",
     "platform": 2
   },
   {
@@ -2899,8 +3255,16 @@ export const SUPPORTED_TOKENS = [
     "platform": 6
   },
   {
+    "symbol": "ZHIPUB",
+    "platform": 1
+  },
+  {
+    "symbol": "ZHONGJIB",
+    "platform": 1
+  },
+  {
     "symbol": "ZIL",
-    "platform": 7
+    "platform": 3
   },
   {
     "symbol": "ZK",
@@ -2909,10 +3273,6 @@ export const SUPPORTED_TOKENS = [
   {
     "symbol": "ZKC",
     "platform": 5
-  },
-  {
-    "symbol": "ZKJ",
-    "platform": 6
   },
   {
     "symbol": "ZKP",

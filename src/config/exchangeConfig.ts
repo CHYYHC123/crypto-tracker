@@ -27,7 +27,7 @@ export type ExchangeType = (typeof Exchange)[keyof typeof Exchange];
 export type MarketType = 'spot' | 'futures';
 
 /** 默认数据源 */
-export const defaultDataSource: ExchangeType = Exchange.OKX;
+export const defaultDataSource: ExchangeType = Exchange.BN;
 
 /** 交易所 UI 信息接口 */
 export interface ExchangeInfo {
