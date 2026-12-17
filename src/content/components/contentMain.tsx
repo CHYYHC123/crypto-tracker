@@ -1,6 +1,8 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
+import { defaultDataSource, type ExchangeType } from '@/config/exchangeConfig';
+import { getDataSource } from '@/utils/local';
 
 // 组件
 import DraggableContent from '@/components/DraggableContent/index';
@@ -29,6 +31,19 @@ import { restrictToParentElement, restrictToVerticalAxis } from '@dnd-kit/modifi
 export default function ContentMain() {
   const [collapsed, setCollapsed] = useState(true);
   const [tokens, setTokens] = useAssetTokens();
+  const [dataSource, setDataSourceState] = useState<ExchangeType>(defaultDataSource);
+
+  useEffect(() => {
+    getDataSource().then(setDataSourceState).catch(() => {});
+
+    const onStorageChange = (changes: Record<string, chrome.storage.StorageChange>, areaName: string) => {
+      if (areaName !== 'local' || !changes.data_source?.newValue) return;
+      setDataSourceState(changes.data_source.newValue as ExchangeType);
+    };
+
+    chrome.storage.onChanged.addListener(onStorageChange);
+    return () => chrome.storage.onChanged.removeListener(onStorageChange);
+  }, []);
 
   const priceAlerts = usePriceAlerts();
 
@@ -104,7 +119,7 @@ export default function ContentMain() {
           <CoinsContent layout className="w-60 max-h-100 flex flex-col overflow-hidden">
             {/* 固定在顶部的 Header */}
             <div className="shrink-0">
-              <CoinsHeader status={status} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} displayToken={tokens?.length > 0 ? tokens[0] : null} priceAlerts={priceAlerts} onRefresh={refreshData} />
+              <CoinsHeader status={status} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} displayToken={tokens?.length > 0 ? tokens[0] : null} exchange={dataSource} priceAlerts={priceAlerts} onRefresh={refreshData} />
             </div>
 
             {/* 可滚动的中间内容区域 */}
@@ -127,7 +142,7 @@ export default function ContentMain() {
                     <DndContext sensors={sensors} collisionDetection={closestCenter} modifiers={[restrictToVerticalAxis, restrictToParentElement]} onDragStart={handleSortStart} onDragEnd={handleSortEnd}>
                       <SortableContext items={tokens.map(t => t.symbol)} strategy={verticalListSortingStrategy}>
                         {tokens?.map((coin: AssetItem) => (
-                          <SortableCoinItem key={coin.symbol} coin={coin} priceAlerts={priceAlerts} />
+                          <SortableCoinItem key={coin.symbol} coin={coin} exchange={dataSource} priceAlerts={priceAlerts} />
                         ))}
                       </SortableContext>
                     </DndContext>

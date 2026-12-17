@@ -17,10 +17,12 @@ interface HeaderProps {
   change?: number;
   /** 名称外链；没有时名称不可点击 */
   href?: string | null;
+  /** 名称外链悬停提示 */
+  hrefTitle?: string;
   className?: string;
 }
 
-const Header = ({ symbol, name, category = 'crypto', exchange, price, change, href, className }: HeaderProps) => {
+const Header = ({ symbol, name, category = 'crypto', exchange, price, change, href, hrefTitle, className }: HeaderProps) => {
   const isUp = (change ?? 0) >= 0;
 
   return (
@@ -41,7 +43,7 @@ const Header = ({ symbol, name, category = 'crypto', exchange, price, change, hr
             {exchange && <span className="text-[10px] font-medium text-foreground/60 bg-foreground/10 rounded px-1.5 py-0.5 leading-none">{exchange}</span>}
           </div>
           {href ? (
-            <a href={href} target="_blank" rel="noopener noreferrer" className="block min-w-0 text-foreground/50 text-xs mt-0.5 truncate cursor-pointer hover:underline">
+            <a href={href} target="_blank" rel="noopener noreferrer" title={hrefTitle} className="block min-w-0 text-foreground/50 text-xs mt-0.5 truncate cursor-pointer hover:underline">
               {name || '--'}
             </a>
           ) : (

@@ -138,6 +138,10 @@ export default {
     cancel: '取消',
     save: '儲存設定'
   },
+  assetLink: {
+    openCrypto: '在 {{exchange}} 查看 {{symbol}}/USDT',
+    openStock: '在 {{exchange}} 查看 {{symbol}}'
+  },
   content: {
     home: {
       refresh: '重新整理'

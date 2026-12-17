@@ -15,7 +15,7 @@ import { useSidepanelAsset } from '@/sidepanel/hook/useSidepanelAsset';
 import { useEquitySymbol } from '@/sidepanel/hook/useEquitySymbol';
 import type { KlineInterval } from '@/types/kline';
 import type { CandlestickData, UTCTimestamp } from 'lightweight-charts';
-import { buildAssetPageUrl } from '@/sidepanel/utils/buildAssetPageUrl';
+import { buildAssetPageLink } from '@/utils/buildAssetPageUrl';
 import { price_show, formatRatioPercent } from '@/utils/num';
 import { Exchange, ExchangeListMap, type SelectableExchangeType } from '@/config/exchangeConfig';
 import { KlineRestConfig } from '@/sidepanel/config/klineRest';
@@ -100,6 +100,7 @@ function calcAssetInfo(candle: CandleHoverData | null, data: CandlestickData<UTC
 
 export default function App() {
   const { t } = useTranslation('translation', { keyPrefix: 'sidepanel' });
+  const { t: tLink } = useTranslation('translation', { keyPrefix: 'assetLink' });
   const exchange = useKlineExchange();
   const sidepanelAsset = useSidepanelAsset();
   // 等 storage resolve 后再发请求，避免首帧用 BTC/OKX 占位误请求
@@ -204,12 +205,18 @@ export default function App() {
   const headerChange = wsChange ?? equity?.changePercent;
   const headerName = isStock ? equity?.name || undefined : (SYMBOL_NAME_MAP[SYMBOL] ?? SYMBOL);
   const headerExchange = isStock ? 'Binance Stock' : (ExchangeListMap[exchange as SelectableExchangeType]?.name ?? exchange);
-  const headerHref = buildAssetPageUrl({
+  const headerLink = buildAssetPageLink({
     symbol: SYMBOL,
     category: isStock ? 'stocks' : 'crypto',
-    exchange,
-    equityType: equity?.type
+    exchange
   });
+  const headerHref = headerLink?.url ?? null;
+  const headerHrefTitle = headerLink
+    ? tLink(headerLink.isStock ? 'openStock' : 'openCrypto', {
+        symbol: SYMBOL.toUpperCase(),
+        exchange: headerLink.exchangeName
+      })
+    : undefined;
 
   // ── AssetInfo 数据（依赖 displayCandle + mergedChartData）
   const assetInfoData = useMemo(() => calcAssetInfo(displayCandle, mergedChartData), [displayCandle, mergedChartData]);
@@ -225,7 +232,7 @@ export default function App() {
   return (
     <>
       <div className="bg-background w-full min-h-screen flow-root">
-        <Header symbol={SYMBOL} name={headerName} category={isStock ? 'stocks' : 'crypto'} exchange={headerExchange} price={headerPrice} change={headerChange} href={headerHref} />
+        <Header symbol={SYMBOL} name={headerName} category={isStock ? 'stocks' : 'crypto'} exchange={headerExchange} price={headerPrice} change={headerChange} href={headerHref} hrefTitle={headerHrefTitle} />
 
         <div className="m-3 rounded-xl border border-border bg-background ">
           {/* ── 时间周期工具栏 ── */}

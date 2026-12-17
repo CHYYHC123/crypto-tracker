@@ -138,6 +138,10 @@ export default {
     cancel: '취소',
     save: '설정 저장'
   },
+  assetLink: {
+    openCrypto: '{{exchange}}에서 {{symbol}}/USDT 열기',
+    openStock: '{{exchange}}에서 {{symbol}} 열기'
+  },
   content: {
     home: {
       refresh: '새로고침'

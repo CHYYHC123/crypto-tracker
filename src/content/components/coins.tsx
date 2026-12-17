@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import type { ComponentProps } from 'react';
+import { useTranslation } from 'react-i18next';
 import Logo from '@/components/common/logo';
 import { motion } from 'framer-motion';
 
@@ -9,6 +10,8 @@ import { CSS } from '@dnd-kit/utilities';
 import { cn } from '@/lib/utils';
 import { getChangeColorClass } from '@/utils/index';
 import { formatNumWithCommas, formatChange } from '@/utils/num';
+import { buildAssetPageLink } from '@/utils/buildAssetPageUrl';
+import type { ExchangeType } from '@/config/exchangeConfig';
 import { PriceAlert } from '@/types/index';
 import type { AssetItem } from '@/types/asset';
 import AssetSubInfo from '@/components/common/AssetSubInfo';
@@ -20,11 +23,14 @@ export const CoinsContent = ({ className, ...props }: CoinsContentProps) => <mot
 // 可排序的币种卡片组件
 interface SortableCoinItemProps {
   coin: AssetItem;
+  exchange?: ExchangeType;
   priceAlerts: PriceAlert[];
 }
 
-// 自定义对比函数：只有价格、涨跌幅或预警状态变化时才重新渲染
+// 自定义对比函数：只有价格、涨跌幅、数据源或预警状态变化时才重新渲染
 function arePropsEqual(prevProps: SortableCoinItemProps, nextProps: SortableCoinItemProps): boolean {
+  if (prevProps.exchange !== nextProps.exchange) return false;
+
   const prevCoin = prevProps.coin;
   const nextCoin = nextProps.coin;
 
@@ -53,8 +59,21 @@ function arePropsEqual(prevProps: SortableCoinItemProps, nextProps: SortableCoin
 }
 
 // 可排序的币种卡片组件
-export const SortableCoinItem = memo(function SortableCoinItem({ coin, priceAlerts }: SortableCoinItemProps) {
+export const SortableCoinItem = memo(function SortableCoinItem({ coin, exchange, priceAlerts }: SortableCoinItemProps) {
+  const { t } = useTranslation('translation', { keyPrefix: 'assetLink' });
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: coin.symbol });
+
+  const assetLink = buildAssetPageLink({
+    symbol: coin.symbol,
+    category: coin.category ?? 'crypto',
+    exchange
+  });
+  const linkTitle = assetLink
+    ? t(assetLink.isStock ? 'openStock' : 'openCrypto', {
+        symbol: coin.symbol.toUpperCase(),
+        exchange: assetLink.exchangeName
+      })
+    : undefined;
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -85,7 +104,21 @@ export const SortableCoinItem = memo(function SortableCoinItem({ coin, priceAler
       <div className="flex items-center gap-2 flex-1">
         <Logo symbol={coin.symbol} category={coin.category} />
         <div>
-          <div className="text-xs font-medium">{coin.symbol}</div>
+          {assetLink ? (
+            <a
+              href={assetLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={linkTitle}
+              onClick={e => e.stopPropagation()}
+              onPointerDown={e => e.stopPropagation()}
+              className="inline-block text-xs font-medium hover:underline cursor-pointer"
+            >
+              {coin.symbol}
+            </a>
+          ) : (
+            <div className="text-xs font-medium">{coin.symbol}</div>
+          )}
           <AssetSubInfo coin={coin} alert={alert} fromContent />
         </div>
       </div>

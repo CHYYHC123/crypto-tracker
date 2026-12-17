@@ -138,6 +138,10 @@ export default {
     cancel: 'Cancel',
     save: 'Save Settings'
   },
+  assetLink: {
+    openCrypto: 'Open {{symbol}}/USDT on {{exchange}}',
+    openStock: 'Open {{symbol}} on {{exchange}}'
+  },
   content: {
     home: {
       refresh: 'Refresh'

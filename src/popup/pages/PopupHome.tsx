@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { usePriceFetcher } from '@/popup/hooks/usePriceFetcher';
 import toast from 'react-hot-toast';
 import { useTranslation } from 'react-i18next';
+import { defaultDataSource, type ExchangeType } from '@/config/exchangeConfig';
+import { getDataSource } from '@/utils/local';
 
 // @ts-ignore
 import ActionMenu from '@/components/common/ActionMenu';
@@ -28,6 +30,19 @@ import AssetListSkeleton from '@/popup/components/AssetListSkeleton';
 export default function PopupContent() {
   const { t } = useTranslation('translation', { keyPrefix: 'popup.home.actionMenu' });
   const { assetType: modeType } = useAssetType();
+  const [dataSource, setDataSourceState] = useState<ExchangeType>(defaultDataSource);
+
+  useEffect(() => {
+    getDataSource().then(setDataSourceState).catch(() => {});
+
+    const onStorageChange = (changes: Record<string, chrome.storage.StorageChange>, areaName: string) => {
+      if (areaName !== 'local' || !changes.data_source?.newValue) return;
+      setDataSourceState(changes.data_source.newValue as ExchangeType);
+    };
+
+    chrome.storage.onChanged.addListener(onStorageChange);
+    return () => chrome.storage.onChanged.removeListener(onStorageChange);
+  }, []);
 
   // 价格预警 hooks
   const { priceAlerts } = usePriceAlerts(modeType);
@@ -122,7 +137,7 @@ export default function PopupContent() {
                   <div key={item.id} className="flex items-center">
                     <CheckBox visible={batchSelect.showCheckboxes} checked={selectedTokens.has(item.symbol)} onChange={checked => handleToggleToken(item.symbol, checked)} />
 
-                    <AssetSubItem removing={removing} dataInfo={item} alertInfo={alert} onAlertClick={handleAlertBadgeClick} onMenuClick={handleOpen} />
+                    <AssetSubItem removing={removing} dataInfo={item} exchange={dataSource} alertInfo={alert} onAlertClick={handleAlertBadgeClick} onMenuClick={handleOpen} />
                   </div>
                 );
               })

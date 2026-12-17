@@ -138,6 +138,10 @@ export default {
     cancel: 'キャンセル',
     save: '設定を保存'
   },
+  assetLink: {
+    openCrypto: '{{exchange}} で {{symbol}}/USDT を開く',
+    openStock: '{{exchange}} で {{symbol}} を開く'
+  },
   content: {
     home: {
       refresh: '更新'
