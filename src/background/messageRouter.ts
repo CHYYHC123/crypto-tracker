@@ -106,7 +106,7 @@ function handleShowNotification(msg: any, _sendResponse: SendResponse): void {
   chrome.notifications.create({
     type: 'basic',
     iconUrl: iconUrl || '/logo128.png',
-    title: title || 'Crypto Tracker',
+    title: title || 'CandleTape',
     message: body || '',
     priority: 2
   });

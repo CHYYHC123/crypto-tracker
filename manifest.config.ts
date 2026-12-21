@@ -3,9 +3,10 @@ import pkg from './package.json';
 
 export default defineManifest({
   manifest_version: 3,
-  name: pkg.name,
+  default_locale: 'en',
+  name: '__MSG_extName__',
   version: pkg.version,
-  description: 'Real-time crypto price tracker with floating widget.',
+  description: '__MSG_extDesc__',
   icons: {
     16: 'public/logo16.png',
     48: 'public/logo48.png',
@@ -19,10 +20,10 @@ export default defineManifest({
     default_icon: {
       48: 'public/logo48.png'
     },
-    default_title: 'Crypto Tracker',
+    default_title: 'CandleTape',
     default_popup: 'src/popup/index.html'
   },
-  permissions: ['storage', 'activeTab', 'idle', 'notifications', 'alarms', 'windows', 'sidePanel'],
+  permissions: ['storage', 'idle', 'notifications', 'alarms', 'windows', 'sidePanel'],
   side_panel: {
     default_path: 'src/sidepanel/index.html'
   },
@@ -40,7 +41,6 @@ export default defineManifest({
     'wss://api.gateio.ws/*',
     'https://api.gateio.ws/*',
     'wss://stream.binance.com/*',
-    'https://www.google-analytics.com/*',
     'https://bin.bnbstatic.com/*',
     'https://www.binance.com/*',
     'https://api.binance.com/*',

@@ -117,6 +117,7 @@ const GateConfig: ExchangeConfig = {
   }
 };
 
+// 币安现货 交易所配置
 const BNConfig: ExchangeConfig = {
   wsUrl: 'wss://stream.binance.com:9443/ws',
   buildSubscribeMessage(tokenList) {
@@ -140,6 +141,7 @@ const BNFuturesConfig: ExchangeConfig = {
   }
 };
 
+// hyperliquid 交易所配置
 const HLConfig: ExchangeConfig = {
   wsUrl: 'wss://api.hyperliquid.xyz/ws',
 
@@ -156,7 +158,7 @@ const HLConfig: ExchangeConfig = {
   }
 };
 
-// 币安现货 交易所配置映射
+// 币安美股 交易所配置
 const BNStockConfig: ExchangeConfig = {
   wsUrl: 'wss://nbstream.binance.com/equity/stream',
   alwaysSubscribe: true,

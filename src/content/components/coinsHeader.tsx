@@ -105,7 +105,7 @@ export const CoinsHeader = memo(({ status, collapsed, displayToken, exchange, pr
           )}
         </div>
       ) : (
-        <h2 className="text-sm font-semibold text-foreground-bold">Crypto Tracker</h2>
+        <h2 className="text-sm font-semibold text-foreground-bold">CandleTape</h2>
       )}
 
       <div className="flex gap-2 items-center ml-2">

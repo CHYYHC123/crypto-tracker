@@ -234,9 +234,9 @@ Best for users who want to keep an eye on the market while browsing. Data is onl
 即使不向服务器收集用户数据，商店仍可能要求填写隐私政策网址。请将下面内容发布到一个**可公开访问的网页**（如 GitHub Pages、项目 README 所在页、或你的个人网站），然后把该页的 URL 填到「隐私权政策网址」：
 
 ```
-Crypto Tracker 扩展隐私说明
+CandleTape 扩展隐私说明
 
-本扩展（Crypto Tracker）不会向开发者或任何第三方服务器收集、上传或传输您的个人数据或身份信息。
+本扩展（CandleTape，原名 Crypto Tracker）不会向开发者或任何第三方服务器收集、上传或传输您的个人数据或身份信息。
 
 • 您添加的自选币种、价格提醒设置、数据源选择等，仅保存在您设备上的浏览器本地存储（chrome.storage.local）中，用于扩展功能展示与提醒。
 • 扩展会向 OKX、ipapi.co 等公开接口请求行情与网络地区信息，此类请求不携带可识别您身份的信息。

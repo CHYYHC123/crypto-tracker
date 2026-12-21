@@ -1,6 +1,6 @@
-# Crypto Tracker Privacy Policy
+# CandleTape Privacy Policy
 
-Crypto Tracker (the "Extension") is a Chrome extension that displays a real-time cryptocurrency price widget in your browser. We value your privacy. This page explains how the Extension handles your data.
+CandleTape (formerly Crypto Tracker, the "Extension") is a Chrome extension that displays real-time cryptocurrency and US stock price widgets in your browser. We value your privacy. This page explains how the Extension handles your data.
 
 ---
 

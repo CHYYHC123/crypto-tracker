@@ -12,7 +12,7 @@ export const Header: React.FC<HeaderProps> = () => {
   return (
     <div className="flex justify-between shrink-0">
       <div>
-        <h1 className="m-0 text-[18px] font-extrabold tracking-tight text-foreground flex items-center gap-1">Crypto Tracker</h1>
+        <h1 className="m-0 text-[18px] font-extrabold tracking-tight text-foreground flex items-center gap-1">CandleTape</h1>
         <div className="mt-1">
           <NetworkState status={status} />
         </div>

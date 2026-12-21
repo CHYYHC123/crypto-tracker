@@ -2,7 +2,7 @@ export default {
   popup: {
     home: {
       header: {
-        title: 'Crypto Tracker',
+        title: 'CandleTape',
         crypto: 'Crypto',
         stocks: 'Stocks',
         dataSource: 'Data Source ({{dataSource}})',
@@ -144,7 +144,7 @@ export default {
     },
     support: {
       title: 'Support the Project',
-      desc: 'If you enjoy using Crypto Tracker, consider supporting the project. Your support helps keep the project running and growing.',
+      desc: 'If you enjoy using CandleTape, consider supporting the project. Your support helps keep the project running and growing.',
       networkAddress: 'Network / Address',
       usdtNotice: 'Only supports',
       networkNotice: 'Please ensure you select the correct network when sending.'

@@ -2,7 +2,7 @@ export default {
   popup: {
     home: {
       header: {
-        title: 'Crypto Tracker', // 品牌名保持英文
+        title: 'CandleTape', // 品牌名保持英文
         crypto: '加密货币',
         stocks: '股票',
         dataSource: '数据源 ({{dataSource}})',
@@ -144,7 +144,7 @@ export default {
     },
     support: {
       title: '支持项目',
-      desc: '如果您喜欢使用 Crypto Tracker，欢迎支持本项目。您的支持将帮助项目持续运营与成长。',
+      desc: '如果您喜欢使用 CandleTape，欢迎支持本项目。您的支持将帮助项目持续运营与成长。',
       networkAddress: '网络 / 地址',
       usdtNotice: '仅支持',
       networkNotice: '发送时请确保选择正确的网络。'

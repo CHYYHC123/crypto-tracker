@@ -2,7 +2,7 @@ export default {
   popup: {
     home: {
       header: {
-        title: 'Crypto Tracker',
+        title: 'CandleTape',
         crypto: '암호화폐',
         stocks: '주식',
         dataSource: '데이터 소스 ({{dataSource}})',
@@ -144,7 +144,7 @@ export default {
     },
     support: {
       title: '프로젝트 후원',
-      desc: 'Crypto Tracker가 마음에 드셨다면 프로젝트 후원을 고려해 주세요. 여러분의 후원은 지속적인 운영과 발전에 큰 힘이 됩니다.',
+      desc: 'CandleTape가 마음에 드셨다면 프로젝트 후원을 고려해 주세요. 여러분의 후원은 지속적인 운영과 발전에 큰 힘이 됩니다.',
       networkAddress: '네트워크 / 주소',
       usdtNotice: '지원 자산',
       networkNotice: '전송 시 올바른 네트워크를 선택했는지 꼭 확인해 주세요.'
