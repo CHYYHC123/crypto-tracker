@@ -60,7 +60,9 @@ export default {
         searchStockPlaceholder: 'Search Symbol (e.g. AAPL)',
         addBtn: 'Add',
         maxReached: 'Max tracked cryptos reached. Contact admin to unlock.',
-        notSupported: '{{symbol}} is not in the supported list'
+        notSupported: '{{symbol}} is not in the supported list',
+        popularSuggestions: 'Popular Suggestions',
+        assets: 'Assets'
       },
       addAsset: {
         tokenAlreadyExists: 'Token already exists ⚠️',

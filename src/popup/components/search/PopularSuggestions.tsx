@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 interface PopularSuggestionsProps {
@@ -9,10 +10,12 @@ interface PopularSuggestionsProps {
   title?: string;
 }
 
-export default function PopularSuggestions({ items, addedSet, loading, onSelect, suffix = '', title = 'Popular Suggestions' }: PopularSuggestionsProps) {
+export default function PopularSuggestions({ items, addedSet, loading, onSelect, suffix = '', title }: PopularSuggestionsProps) {
+  const { t } = useTranslation('translation', { keyPrefix: 'popup.home.tokenSearch' });
+
   return (
     <div className="px-4 py-2">
-      <p className="text-[10px] font-semibold tracking-widest text-muted uppercase mb-2">{title}</p>
+      <p className="text-[10px] font-semibold tracking-widest text-muted uppercase mb-2">{title ?? t('popularSuggestions')}</p>
       <div className="grid grid-cols-3 gap-1.5">
         {items.map(symbol => {
           const added = addedSet.has(symbol);

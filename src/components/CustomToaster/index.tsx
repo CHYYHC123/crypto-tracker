@@ -32,12 +32,16 @@ const ICON_MAP = {
 export const CustomToaster: React.FC<CustomToasterProps> = () => {
   return (
     <Toaster containerStyle={{ position: 'absolute' }}>
-      {t => (
-        <div className="flex items-center rounded-md border border-border bg-surface px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
-          <div>{ICON_MAP[t.type]}</div>
-          <span style={{ fontSize: 12 }}>{resolveValue(t.message, t)}</span>
-        </div>
-      )}
+      {t =>
+        t.type === 'custom' ? (
+          <>{resolveValue(t.message, t)}</>
+        ) : (
+          <div className="flex items-center rounded-md border border-border bg-surface px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
+            <div>{ICON_MAP[t.type]}</div>
+            <span style={{ fontSize: 12 }}>{resolveValue(t.message, t)}</span>
+          </div>
+        )
+      }
     </Toaster>
   );
 };
@@ -46,7 +50,7 @@ export const CustomToaster: React.FC<CustomToasterProps> = () => {
 export function showPriceUp(message: string, duration = 5000) {
   toast.custom(
     t => (
-      <div className="flex items-center rounded-md border border-border bg-success-bg px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
+      <div className="flex items-center rounded-md border border-success/40 bg-surface/90 px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
         <BellRing size={12} className="mr-2 text-warning" />
         <span className="text-xs">{message}</span>
         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="ml-1 text-success">
@@ -61,7 +65,7 @@ export function showPriceUp(message: string, duration = 5000) {
 export function showPriceDown(message: string, duration = 5000) {
   toast.custom(
     t => (
-      <div className="flex items-center rounded-md border border-border bg-danger/15 px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
+      <div className="flex items-center rounded-md border border-danger/40 bg-surface/90 px-2 py-1 text-sm text-foreground" style={{ opacity: t.visible ? 1 : 0 }}>
         <BellRing size={12} className="mr-2 text-warning" />
         <span className="text-xs">{message}</span>
         <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" className="ml-1 text-danger">

@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 
 import toast from 'react-hot-toast';
 import type { GlobalAlerts } from '@/types/index';
-import { loadGlobalAlerts, saveGlobalAlerts } from '@/background/globalAlertsManager';
+import { defaultGlobalAlert } from '@/config/exchangeConfig';
+import { getGlobalAlerts, setGlobalAlerts } from '@/utils/local';
 import Input from '@/components/common/input';
 import Button from '@/components/common/button';
 import Tooltip from '@/components/common/tooltip';
@@ -112,12 +113,18 @@ export default function AlertSettings() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    loadGlobalAlerts().then(data => {
-      setBullLimit(data.bull || '0');
-      setBearLimit(data.bear || '0');
-      setStepLimit(data.step || '0');
-      setLimitEnabled(data.enabled ?? false);
-    });
+    getGlobalAlerts()
+      .then(stored => stored ?? defaultGlobalAlert)
+      .catch(err => {
+        console.error('[AlertSettings] 读取全局预警配置失败:', err);
+        return { ...defaultGlobalAlert, enabled: false };
+      })
+      .then(data => {
+        setBullLimit(data.bull || '0');
+        setBearLimit(data.bear || '0');
+        setStepLimit(data.step || '0');
+        setLimitEnabled(data.enabled ?? false);
+      });
   }, []);
 
   const saveGlobalSettings = async () => {
@@ -130,7 +137,7 @@ export default function AlertSettings() {
     };
 
     try {
-      await saveGlobalAlerts(globalAlerts);
+      await setGlobalAlerts(globalAlerts);
       toast.success(t('saved'));
       setTimeout(() => {
         navigate('/');

@@ -18,7 +18,6 @@ import { usePriceAlertManager } from '@/hooks/usePriceAlertManager';
 import { useDataStatusDetail } from '@/hooks/useDataStatus';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { usePriceAlerts } from '@/content/hooks/usePriceAlerts';
-import { useGlobalAlerts } from '@/content/hooks/useGlobalAlerts';
 import { useAssetTokens } from '@/content/hooks/useAssetTokens';
 import { useContentResync } from '@/content/hooks/useContentResync';
 
@@ -71,7 +70,6 @@ export default function ContentMain() {
 
   // 管理预警消息
   usePriceAlertManager(tokens);
-  useGlobalAlerts(tokens);
 
   // 是否正在排序拖拽（用于禁用外层拖拽）
   const [isSorting, setIsSorting] = useState(false);

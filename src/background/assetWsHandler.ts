@@ -1,6 +1,7 @@
 import { wsManager, DataStatus } from '@/utils/ws/wsManager';
 import { parseWSMessage } from '@/background/tokens/parseTicker';
 import { applyAssetUpdate, throttledPublishAssets, publishAssets, initAssetStore, triggerSelfHeal, getAssetList } from '@/background/assetStore';
+import { checkGlobalAlerts } from '@/background/globalAlertsChecker';
 
 import { getAssetType, getDataSource } from '@/utils/local';
 import { getCoins, markUnsupported } from '@/background/tokens/coinsManager';
@@ -50,7 +51,10 @@ function handleMessage(data: any): void {
     }
 
     const updated = applyAssetUpdate(items);
-    if (updated) throttledPublishAssets(updated);
+    if (updated) {
+      throttledPublishAssets(updated);
+      checkGlobalAlerts(updated);
+    }
   } catch (error) {
     console.error('[WS] message parse error', error);
   }
@@ -111,7 +115,10 @@ async function connectCryptoWS(): Promise<void> {
     const snapshots = await getCryptoBatchPrice(exchange, tokenList);
     if (snapshots.length) {
       const updated = applyAssetUpdate(snapshots);
-      if (updated) publishAssets(updated);
+      if (updated) {
+        publishAssets(updated);
+        checkGlobalAlerts(updated);
+      }
     }
   } catch (err) {
     console.warn('[CryptoWS] 快照预填充失败，跳过:', err);
@@ -155,7 +162,10 @@ async function connectStockWS(): Promise<void> {
       });
 
       const updated = applyAssetUpdate(items);
-      if (updated) publishAssets(updated);
+      if (updated) {
+        publishAssets(updated);
+        checkGlobalAlerts(updated);
+      }
     }
   } catch (err) {
     console.warn('[StockWS] 批量快照价格拉取失败，跳过预填充:', err);

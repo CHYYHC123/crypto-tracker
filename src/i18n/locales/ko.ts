@@ -60,7 +60,9 @@ export default {
         searchStockPlaceholder: '티커 검색 (예: AAPL)',
         addBtn: '추가',
         maxReached: '최대 추적 한도에 도달했습니다. 잠금 해제하려면 관리자에게 문의하세요.',
-        notSupported: '{{symbol}}은(는) 지원 목록에 없습니다'
+        notSupported: '{{symbol}}은(는) 지원 목록에 없습니다',
+        popularSuggestions: '인기 추천',
+        assets: '자산'
       },
       addAsset: {
         tokenAlreadyExists: '이미 존재하는 토큰입니다 ⚠️',

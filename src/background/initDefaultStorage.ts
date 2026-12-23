@@ -5,9 +5,8 @@
  * 扩展方式：新增默认 key 只需在 APP_DEFAULTS 添加一行。
  */
 
-import type { AssetTypes, PriceAlert } from '@/types/index';
+import type { AssetTypes, GlobalAlertsTriggerMap, PriceAlert } from '@/types/index';
 import { defaultCoinList, defaultDataSource, defaultGlobalAlert } from '@/config/exchangeConfig';
-import { DEFAULT_TRIGGER } from '@/background/globalAlertsManager';
 import { DEFAULT_STOCKS } from '@/config/stocks';
 import { DEFAULT_THEME } from '@/utils/theme';
 
@@ -20,7 +19,7 @@ const APP_DEFAULTS = {
   price_alerts: [] as PriceAlert[],
   stocks_price_alerts: [] as PriceAlert[],
   global_alerts: defaultGlobalAlert,
-  global_alerts_trigger: DEFAULT_TRIGGER
+  global_alerts_trigger: {} as GlobalAlertsTriggerMap
 };
 
 export async function initDefaultStorage(): Promise<void> {

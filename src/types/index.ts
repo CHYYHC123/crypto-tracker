@@ -34,10 +34,14 @@ export interface GlobalAlerts {
   enabled: boolean;
 }
 
+/** 单个币种的全局预警触发计数 */
 export interface GlobalAlertsTrigger {
   upCount: number;
   downCount: number;
   lastTriggerAt: number;
   lastDecayAt: number;
 }
+
+/** symbol（大写）→ 触发计数 */
+export type GlobalAlertsTriggerMap = Record<string, GlobalAlertsTrigger>;
 

@@ -60,7 +60,9 @@ export default {
         searchStockPlaceholder: '搜尋股票代碼（如 AAPL）',
         addBtn: '新增',
         maxReached: '已達到追蹤上限，請聯絡管理員解鎖。',
-        notSupported: '{{symbol}} 不在支援的列表中'
+        notSupported: '{{symbol}} 不在支援的列表中',
+        popularSuggestions: '熱門推薦',
+        assets: '資產'
       },
       addAsset: {
         tokenAlreadyExists: '代幣已存在 ⚠️',

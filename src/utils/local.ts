@@ -4,11 +4,11 @@
  * 规则：整个项目只有这里直接调用 chrome.storage.local，
  * 其他模块通过本文件导出的具名函数读写 storage。
  *
- * 例外：coinsManager / globalAlertsManager 有自己的内存缓存层，
+ * 例外：coinsManager 有自己的内存缓存层，
  * 其内部可继续直接访问 storage，无需经过此文件。
  */
 
-import type { PriceAlert, GlobalAlerts, GlobalAlertsTrigger, AssetTypes } from '@/types/index';
+import type { PriceAlert, GlobalAlerts, GlobalAlertsTriggerMap, AssetTypes } from '@/types/index';
 import type { CoinRecord, SidepanelAssetPayload } from '@/types/asset';
 import { defaultDataSource, ExchangeListMap, type ExchangeType, type SelectableExchangeType } from '@/config/exchangeConfig';
 import { DEFAULT_THEME, type ThemeId } from '@/utils/theme';
@@ -34,7 +34,7 @@ interface LocalSchema {
   token_string: string;
   ga_client_id: string;
   global_alerts: GlobalAlerts;
-  global_alerts_trigger: GlobalAlertsTrigger;
+  global_alerts_trigger: GlobalAlertsTriggerMap;
   sidepanel_asset: SidepanelAssetPayload;
 }
 
@@ -211,6 +211,6 @@ export const setGlobalAlerts = (v: GlobalAlerts): Promise<void> => setLocal('glo
 
 // ─── global_alerts_trigger
 
-export const getGlobalAlertsTrigger = (): Promise<GlobalAlertsTrigger | undefined> => getLocal('global_alerts_trigger');
+export const getGlobalAlertsTrigger = (): Promise<GlobalAlertsTriggerMap | undefined> => getLocal('global_alerts_trigger');
 
-export const setGlobalAlertsTrigger = (v: GlobalAlertsTrigger): Promise<void> => setLocal('global_alerts_trigger', v);
+export const setGlobalAlertsTrigger = (v: GlobalAlertsTriggerMap): Promise<void> => setLocal('global_alerts_trigger', v);

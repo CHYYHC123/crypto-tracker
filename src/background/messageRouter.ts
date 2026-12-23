@@ -101,17 +101,6 @@ function handleReorderTokens(msg: any, sendResponse: SendResponse): void {
   sendResponse({ success: true, msg: 'Reorder complete' });
 }
 
-function handleShowNotification(msg: any, _sendResponse: SendResponse): void {
-  const { title, message: body, iconUrl } = msg.payload;
-  chrome.notifications.create({
-    type: 'basic',
-    iconUrl: iconUrl || '/logo128.png',
-    title: title || 'CandleTape',
-    message: body || '',
-    priority: 2
-  });
-}
-
 /**
  * content 无法调 sidePanel.open，由 background 打开侧栏并写 storage。
  * 注意：sidePanel.open 必须在用户手势同步链路内调用，
@@ -169,7 +158,6 @@ const router = new Map<string, Handler>([
   ['REORDER_TOKENS', handleReorderTokens],
   ['ALERT_TRIGGERED', () => setBadge('critical')],
   ['ALERT_CLEAR', () => setBadge('none')],
-  ['SHOW_NOTIFICATION', handleShowNotification],
   [
     'OPEN_ASSET_SIDEPANEL',
     (msg, res, sender) => {

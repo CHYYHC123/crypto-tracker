@@ -60,7 +60,9 @@ export default {
         searchStockPlaceholder: 'ティッカーを検索（例：AAPL）',
         addBtn: '追加',
         maxReached: '追跡上限に達しました。解除するには管理者にお問い合わせください。',
-        notSupported: '{{symbol}} はサポート対象外です'
+        notSupported: '{{symbol}} はサポート対象外です',
+        popularSuggestions: '人気の銘柄',
+        assets: '資産'
       },
       addAsset: {
         tokenAlreadyExists: 'トークンはすでに存在します ⚠️',

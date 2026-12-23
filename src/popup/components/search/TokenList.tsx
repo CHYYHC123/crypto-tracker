@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { cn } from '@/lib/utils';
 import type { AssetTypes } from '@/types/index';
@@ -50,6 +51,7 @@ const StockItem = ({ symbol, desc, added, loading, onSelect }: { symbol: string;
 
 // 搜索列表
 export const TokenList = ({ list, addedSet, loading, mode, onSelect }: TokenListProps) => {
+  const { t } = useTranslation('translation', { keyPrefix: 'popup.home.tokenSearch' });
   const parentRef = useRef<HTMLDivElement>(null);
 
   const virtualizer = useVirtualizer({
@@ -64,7 +66,7 @@ export const TokenList = ({ list, addedSet, loading, mode, onSelect }: TokenList
     <>
       <div className="px-4 pt-2 pb-1">
         <p className="text-[10px] font-semibold tracking-widest text-muted uppercase">
-          Symbols
+          {t('assets')}
           <span className="ml-1.5 text-muted/70 normal-case tracking-normal font-normal">({list.length})</span>
         </p>
       </div>

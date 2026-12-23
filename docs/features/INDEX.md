@@ -9,7 +9,7 @@
 
 | 功能 | 文档 | 状态 | 涉及层 | 最后更新 |
 |------|------|------|--------|---------|
-| 全局预警 | [global-alerts.md](global-alerts.md) | 已完成 | Popup / Background / Content | 2026-04-28 |
+| 全局预警 | [global-alerts.md](global-alerts.md) | 已完成 | Popup / Background | 2026-12-23 |
 | 单币价格预警 | [price-alerts.md](price-alerts.md) | 待补充 | Popup / Content | - |
 | 数据源切换 | [data-source.md](data-source.md) | 待补充 | Popup / Background | - |
 | 代币导入导出 | [import-export.md](import-export.md) | 待补充 | Popup | - |
@@ -29,13 +29,14 @@ Popup (src/popup/)
 Background (src/background/)
   ├── index.ts        消息监听、WS 连接、storage 事件分发
   ├── coinsManager.ts 币种列表读写
-  ├── globalAlertsManager.ts  全局预警逻辑（settings + trigger）
+  ├── globalAlertsChecker.ts  全局预警检测（阈值比较 + 冷却 + 系统通知）
+  ├── globalAlertsManager.ts  全局预警状态（settings + trigger）
   └── badge.ts        图标 Badge 状态
 
 Content (src/content/)
   ├── main.tsx        注入入口
   ├── components/     页面内 UI 组件
-  └── hooks/          数据订阅 / 预警检测 hooks
+  └── hooks/          数据订阅 / 单币预警 hooks
 
 Shared
   ├── src/types/      TypeScript 类型定义
@@ -56,6 +57,5 @@ Shared
 | `GET_COINS` | Popup/Content | Background | 获取币种列表 |
 | `SET_COINS` | Popup/Content | Background | 更新币种列表 |
 | `REORDER_TOKENS` | Popup | Background | 重排序（不触发 WS 重连）|
-| `SHOW_NOTIFICATION` | Content | Background | 触发系统通知 |
 | `ALERT_TRIGGERED` | Content | Background | 设置 Badge 为红色 |
 | `ALERT_CLEAR` | Content | Background | 清除 Badge |
